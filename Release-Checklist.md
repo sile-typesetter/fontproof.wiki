@@ -61,7 +61,7 @@
 1. Generate a packed source rock to attach to the release for people that don't want to or cannot use LuaRocks (Note this must be done after pushing the tag in the previous step!).
 
     ```
-    luarocks build --deps-mode none --pack-binary-rock rockspecs/fontproof-$SEMVER-1.rockspec
+    luarocks pack rockspecs/fontproof-$SEMVER-1.rockspec
     ```
 
 1. Open the tag on GitHub and create a release out of it:
@@ -72,6 +72,6 @@
 
     * Set the release title to: `FontProof v$SEMVER`
     * Use the git commit log to distill down end user relevant changes into a bullet point release notes.
-    * Attach the `fontproof-$SEMVER-1.all.rock` created in the last step.
+    * Attach the `fontproof-$SEMVER-1.src.rock` created in the last step.
 
 1. Eat cake. At this point the release should show up on [LuaRocks.org](https://luarocks.org/modules/sile-typesetter/fontproof) as soon as the CI runs are complete.
