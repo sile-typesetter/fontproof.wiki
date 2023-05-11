@@ -64,14 +64,24 @@
     luarocks pack rockspecs/fontproof-$SEMVER-1.rockspec
     ```
 
-1. Open the tag on GitHub and create a release out of it:
+1. Publish a release based on the tag to GitHub Releases:
 
-    ```
-    xdg-open https://github.com/sile-typesetter/fontproof/releases/new?tag=v$SEMVER
-    ```
+    1. Open the tag on GitHub and create a release out of it:
 
-    * Set the release title to: `FontProof v$SEMVER`
-    * Use the git commit log to distill down end user relevant changes into a bullet point release notes.
-    * Attach the `fontproof-$SEMVER-1.src.rock` created in the last step.
+        ```
+        xdg-open https://github.com/sile-typesetter/fontproof/releases/new?tag=v$SEMVER
+        ```
+
+        * Set the release title to: `FontProof v$SEMVER`
+        * Use the Git commit log to distill down end user relevant changes into a bullet point release notes.
+        * Attach the `fontproof-$SEMVER-1.src.rock` created in the last step.
+
+    1. Optionally use the `gh` cli tool to do the same:
+
+        ```
+        gh release create v$SEMVER -t "FontProof v$SEMVER" fontproof-$SEMVER-1.src.rock
+        ```
+
+        When promted with at editer enter the bullet point release notes distilled from the Git commit log.
 
 1. Eat cake. At this point the release should show up on [LuaRocks.org](https://luarocks.org/modules/sile-typesetter/fontproof) as soon as the CI runs are complete.
