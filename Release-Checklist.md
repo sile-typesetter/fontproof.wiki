@@ -58,4 +58,13 @@
 
     Note when pushing tags depending on how you updated your local tag set Git may throw an error about rejecting a couple tags (e.g. `latest` and `v2`). These can be ignored as they are updated remotely on deploy.
 
+1. Open the tag on GitHub and create a release out of it:
+
+    ```
+    xdg-open https://github.com/sile-typesetter/fontproof/releases/new?tag=v$SEMVER
+    ```
+
+    * Set the release title to: `FontProof v$SEMVER`
+    * Use the git commit log to distill down end user relevant changes into a bullet point release notes.
+
 1. Eat cake. At this point the release should show up on [LuaRocks.org](https://luarocks.org/modules/sile-typesetter/fontproof) as soon as the CI runs are complete.
